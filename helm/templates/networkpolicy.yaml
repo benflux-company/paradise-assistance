@@ -27,6 +27,14 @@ spec:
       ports:
         - port: 5432
           protocol: TCP
+    # Service interne de fichiers benflux-files (Cloudflare R2).
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: benflux-files-{{ .Values.env.APP_ENV }}
+      ports:
+        - port: 3000
+          protocol: TCP
     # DNS.
     - ports:
         - port: 53
