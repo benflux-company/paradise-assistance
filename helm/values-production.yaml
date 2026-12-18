@@ -21,6 +21,9 @@ env:
   APP_ENV: production
   PORT: "3000"
   PUBLIC_SITE_URL: https://paradis-assistance.com
+  # Fichiers : service interne benflux-files (Cloudflare R2, CDN Benflux).
+  FILES_API_URL: http://benflux-files.benflux-files-production.svc.cluster.local
+  FILES_SERVICE_NAME: paradise-assistance
 
 resources:
   requests:
