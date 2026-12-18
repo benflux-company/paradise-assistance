@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/benflux-company/paradise-assistance
-  tag: 5fd51369bfa6f7e0f8b54e928e06eba657b010f2
+  tag: 5c95bda98837901f177538bd47480b95ce7b26db
   pullPolicy: Always
 
 service:
