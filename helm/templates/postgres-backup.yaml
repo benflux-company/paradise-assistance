@@ -48,6 +48,20 @@ spec:
                   DUMP_OK=0
                   cleanup() { [ "$DUMP_OK" = "1" ] || rm -f "${FILE}"; }
                   trap cleanup EXIT
+                  # Attente de la base (2026-12-30). Un pod qui vient de naitre n'est pas encore
+                  # dans les regles reseau des bases (isolement du 17/12, applique par kube-router
+                  # avec un leger retard) : la premiere connexion echouait dans la seconde, et la
+                  # nuit, avec toutes les sauvegardes lancees a 02:00, les essais s'epuisaient.
+                  # On attend que la base reponde (2 min max) avant de lancer le dump.
+                  i=0
+                  until pg_isready -q -h {{ .Chart.Name }}-postgres -U paradise -d paradise_assistance; do
+                    i=$((i+1))
+                    if [ "$i" -ge 24 ]; then
+                      echo "ECHEC : base injoignable apres 2 minutes." >&2
+                      exit 1
+                    fi
+                    sleep 5
+                  done
                   echo "Dumping paradise_assistance -> $FILE"
                   pg_dump -h {{ .Chart.Name }}-postgres -U paradise -d paradise_assistance | gzip > "$FILE"
                   # Integrity check on decompressed bytes, not file size — an empty
